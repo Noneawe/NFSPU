@@ -40,7 +40,7 @@ A release holds two files. Neither holds game data.
 | `nfspu-portmaster.zip` | R36S and other aarch64 PortMaster handhelds |
 | `nfspu.apk` | Android, arm64-v8a and x86_64 (debug-signed) |
 
-Both need your game added once. Do steps 1-3 of *Prepare the game* below, then:
+Both need your game added once. Do steps 1-2 of *Prepare the game* below, then:
 
     tools/add_game.py nfspu-portmaster.zip nfspu.zip
 
@@ -70,13 +70,17 @@ Both need your game added once. Do steps 1-3 of *Prepare the game* below, then:
 | A | horn | click |
 | B | hand brake | back |
 | X | camera | |
-| Y | rear view mirror | |
+| Y | rear view mirror | type a letter (player name) |
 | R3 | lights | |
 | Right stick | look left, right, behind | move pointer |
 | Start | pause | back |
 | Select + Start | quit without saving | quit without saving |
 
 Holding Select during a race turns the pad into the menu pointer.
+
+**First start:** choose "create player", press Y once or more to type a name **before** you pick a
+driver portrait (the portrait takes the focus from the name field; click the field to get it back),
+pick a portrait and click "done".
 
 **Analog steering:** the left stick is also a joystick named "Gamepad". In Options, Controllers bind
 "joystick 1x axis" to steer left and steer right. Leave that screen and the game through their own
@@ -161,8 +165,8 @@ To write straight to a mounted card instead: `python3 tools/make_reg.py`, then
 `tools/r36s/deploy_sd.sh /run/media/$USER/EASYROMS`.
 
 For a profile-guided build, build with `O=work/build-arm-pgo EXTRA=-fprofile-generate`, play a race
-on the console with `GCOV_PREFIX` set, copy the `.gcda` files to `work/build-arm-r36s/obj` and build
-again. `docs/PERF_LOG_pl.md` has the details and the measured gain.
+on the console with `GCOV_PREFIX` set, copy the `.gcda` files to `work/build-arm-r36s/obj`, delete the
+`*.o` files there (keep the `.gcda`) and build again. `docs/PERF_LOG_pl.md` has the details and the measured gain.
 
 ### Android
 

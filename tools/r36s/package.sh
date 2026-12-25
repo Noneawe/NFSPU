@@ -23,6 +23,7 @@ fi
 $STRIP -o "$P/nfspu/nfspu.aarch64" work/build-arm-r36s/nfspu
 cp -r tools/r36s/port/. "$P/nfspu/"
 cp LICENSE "$P/nfspu/licenses/LICENSE-nfspu.txt"
+cp NOTICE "$P/nfspu/licenses/NOTICE.txt"
 cp "tools/r36s/NFS Porsche Unleashed.sh" "$P/"
 rm -f "$OUT.new"
 (cd "$P" && zip -qr "$OLDPWD/$OUT.new" .)

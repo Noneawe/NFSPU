@@ -39,7 +39,12 @@ and the game through their own exit buttons so the binding is saved.
 |--|--|
 | D-Pad / sticks | Move pointer |
 | A | Click |
+| Y | Type a letter (player name) |
 | B / Start | Back |
+
+## First start
+
+Choose "create player", press Y to type a name before you pick a driver portrait, pick one and click "done".
 
 ## Compile
 

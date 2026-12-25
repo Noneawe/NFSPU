@@ -1,6 +1,6 @@
 /* The handheld's pad, as the game's keyboard and mouse.
  * Menus: D-pad or a stick moves the pointer (slow at first, faster when held),
- * A clicks, B or Start is Escape.  Race (the minimap is being drawn): see
+ * A clicks, B or Start is Escape, Y types a letter (for the player name).  Race (the minimap is being drawn): see
  * race_keys below; the pause menu gets the menu
  * controls, and holding Select forces them during a race.  Select+Start quits.  The keys are the game's defaults.
  * The left stick is also the game's joystick X and Y axes (hle_joy_x, hle_joy_y). */
@@ -36,7 +36,7 @@ void pad_tick(int racing) {
     static float x = 320, y = 240, held;
     static Uint32 last;
     static int key_was[K_COUNT], click_was;
-    static int esc_was;
+    static int esc_was, name_was;
     if (!SDL_WasInit(SDL_INIT_GAMECONTROLLER) && SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER)) return;
     SDL_GameControllerUpdate();
     for (int i = 0; !pad && i < SDL_NumJoysticks(); i++)
@@ -94,6 +94,9 @@ void pad_tick(int racing) {
         int down = drive && want[i];
         if (down != key_was[i]) input_key(race_keys[i], down), key_was[i] = down;
     }
+    /* a new player needs a name and the handheld has no keyboard: Y types one letter */
+    int name = !drive && BTN(Y);
+    if (name != name_was) input_key(SDL_SCANCODE_N, name), name_was = name;
     int esc = BTN(START) && !BTN(BACK) ? 1 : !drive && BTN(B);
     if (esc != esc_was) input_key(SDL_SCANCODE_ESCAPE, esc), esc_was = esc;
 }
