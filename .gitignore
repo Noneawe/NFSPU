@@ -1,0 +1,14 @@
+# game data, generated (lifted) code, builds and packages: never commit
+work/
+dist/
+*.zip
+*.exe
+*.apk
+.env
+__pycache__/
+# local toolchain downloads
+tools/sysroot/
+tools/sysroot-arm/
+tools/deb/
+tools/msitools/
+portmaster-ai-complete-reference.md

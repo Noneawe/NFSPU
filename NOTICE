@@ -1,0 +1,23 @@
+Third-party software used by this port.
+
+The MIT licence in LICENSE covers the code written for this port only. It does
+not cover the game, nor any code translated from it (see below).
+
+| Component | Where | Licence |
+|---|---|---|
+| pcrecomp, https://github.com/sp00nznet/pcrecomp at 5c61db4c98cded9c79acb5ff98dea9b907527f4b, with local changes in runtime/ | tools/pcrecomp/; lifter and win32hle runtime, linked into every binary | MIT, tools/pcrecomp/LICENSE; its own third-party notices are in tools/pcrecomp/NOTICE and LICENSES/ |
+| SDL 2.32.10, https://libsdl.org | libSDL2.so and the Java classes in the APK; the system library elsewhere | zlib |
+| SDL_ttf 2.22.0 | linked into the APK; the system library elsewhere | zlib |
+| FreeType (vendored by SDL_ttf) | linked into the APK | FreeType Licence (FTL). This software is based in part on the work of the FreeType Team. |
+| Liberation Sans, Serif and Mono 2.x | assets/fonts in the APK | SIL Open Font License 1.1 |
+
+The licence texts for the APK are inside it, in assets/licenses/.
+
+Compiled binaries and packages contain C code translated mechanically from the
+game executable (Porsche.exe, (c) Electronic Arts). That part is derived from
+Electronic Arts' work and no licence here grants any right to it. Use binaries
+only with your own copy of the game, and do not distribute them.
+
+Need for Speed is a trademark of Electronic Arts. Porsche is a trademark of
+Dr. Ing. h.c. F. Porsche AG. This project is not affiliated with or endorsed by
+either company.

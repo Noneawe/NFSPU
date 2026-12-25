@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./NFS Porsche Unleashed.sh</path>
+    <name>Need for Speed: Porsche Unleashed</name>
+    <desc>Racing game built around the history of Porsche, from the 356 to the 911, with point to point road tracks, a career mode and a factory driver mode.</desc>
+    <releasedate>20000301T000000</releasedate>
+    <developer>EA Canada</developer>
+    <publisher>Electronic Arts</publisher>
+    <genre>Racing</genre>
+    <image>./nfspu/cover.png</image>
+  </game>
+</gameList>
